@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenameCraft Help</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div>
+    <a class="brand" href="#main">RenameCraft Help</a>
+    <a class="languages" href="index.ja.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</header>
+<div class="layout">
+  <nav class="contents" aria-label="Contents">
+    <p>Contents</p>
+    <ul>
+      <li><a href="#start">Get started</a></li>
+      <li><a href="#scope">Choose files</a></li>
+      <li><a href="#operations">Choose an operation</a></li>
+      <li><a href="#formats">Use file info to build names</a></li>
+      <li><a href="#undo">Undo and recover</a></li>
+      <li><a href="#presets">Reuse settings</a></li>
+      <li><a href="#troubleshooting">Troubleshoot</a></li>
+      <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <div class="intro">
+      <h1>How to use RenameCraft</h1>
+      <p>Rename several files at once. The table on the right shows the current and proposed names so you can choose which files to change.</p>
+    </div>
+
+    <section id="start">
+      <h2>Get started</h2>
+      <p>Try adding “Trip_” to the start of a photo's name. Use a folder containing one file you can safely rename.</p>
+      <p>Back up important files before applying changes.</p>
+      <ol>
+        <li>Choose a folder in the tree on the left or drop it onto the window from File Explorer.</li>
+        <li>Open the “Add text” tab. Set “What to add” to “Text”, enter <code>Trip_</code> in “Text to add”, and set “Position” to “Start”.</li>
+        <li>Compare “Current name” and “New name” in the table on the right. Check which files have a tick in “Include”.</li>
+        <li>Choose “Change names” below the table. Check the folder and file count in the confirmation before proceeding.</li>
+      </ol>
+      <table aria-label="Example of a rename">
+        <thead><tr><th scope="col">Current name</th><th scope="col">New name</th></tr></thead>
+        <tbody><tr><td><code>IMG_001.JPG</code></td><td><code>Trip_IMG_001.JPG</code></td></tr></tbody>
+      </table>
+    </section>
+
+    <section id="scope">
+      <h2>Choose files</h2>
+      <p>A tick in “Include” marks a row for the operation. Clicking the row alone leaves the tick as it is. Use the column heading or right-click menu to change the ticks for all rows that match the current view.</p>
+      <table aria-label="Options for narrowing the list">
+        <thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Filter by name</th><td>Enter <code>Trip</code> to find names containing that text. With <code>*</code> or <code>?</code>, as in <code>IMG_*.jpg</code>, the pattern is matched against the whole name.</td></tr>
+          <tr><th scope="row">Names to exclude</th><td>Enter <code>draft</code> to leave out files with that text in their names.</td></tr>
+          <tr><th scope="row">File types</th><td>Enter extensions such as <code>.jpg; .jpeg</code> to limit the results. An extension is the ending of a file name, such as <code>.jpg</code>.</td></tr>
+          <tr><th scope="row">Include subfolders</th><td>Look inside folders within the current folder. Leave the depth blank to search all levels.</td></tr>
+          <tr><th scope="row">View</th><td>Choose which rows appear, such as planned changes or files that need attention.</td></tr>
+        </tbody>
+      </table>
+      <p class="notice">Files hidden by “View” are still included if they have a tick. The confirmation shows how many included files are hidden, if there are any.</p>
+    </section>
+
+    <section id="operations">
+      <h2>Choose an operation</h2>
+      <p>Choose a tab at the top of the window for the change you want to make.</p>
+      <ul>
+        <li><a href="#addition">Add text</a></li>
+        <li><a href="#replacement">Replace / delete</a></li>
+        <li><a href="#characters">Case / width</a></li>
+        <li><a href="#extension">Extension</a></li>
+        <li><a href="#formats">Use file info to build names</a></li>
+        <li><a href="#attributes">Dates / attributes</a></li>
+      </ul>
+    </section>
+
+    <section id="addition">
+      <h2>Add text</h2>
+      <p>This tab adds to the part of the name before the extension. Choose “What to add” and then use “Position” to place it at the start or end.</p>
+      <table>
+        <thead><tr><th scope="col">Option</th><th scope="col">How to use it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Text</th><td>Enter what you want to add in “Text to add”. Adding <code>Trip_</code> at the start gives <code>IMG.jpg → Trip_IMG.jpg</code>.</td></tr>
+          <tr><th scope="row">Sequence number</th><td>Set “Starting number” to <code>1</code> and “Digits” to <code>3</code>. Adding the number at the start gives <code>IMG.jpg → 001_IMG.jpg</code>. The next file gets <code>002</code>.</td></tr>
+          <tr><th scope="row">Modified</th><td>Adds the file’s last modified date and time in <code>yyyyMMdd_HHmmss</code> form. For a file modified at 2:30 p.m. on November 29, 2026, adding the date and time at the start gives <code>IMG.jpg → 20261129_143000_IMG.jpg</code>.</td></tr>
+          <tr><th scope="row">Parent folder name</th><td>Adds the name of the folder containing the file. Adding it at the start of a photo in the Trip folder gives <code>IMG.jpg → Trip_IMG.jpg</code>.</td></tr>
+        </tbody>
+      </table>
+      <p>For “Text”, you can also specify a position. The first character is <code>1</code> and the last is <code>-1</code>. The app inserts the text just before that character. To add <code>_</code> to <code>ABCD.txt</code>, use <code>3</code> for <code>AB_CD.txt</code> or <code>-1</code> for <code>ABC_D.txt</code>.</p>
+      <p>With “Sequence step” set to <code>2</code> and a starting number of <code>1</code>, the numbers advance as <code>001</code>, <code>003</code>, <code>005</code>. Use “Restart sequence” to start over for each group, such as a folder or modified date. The app adds an underscore between the original name and the sequence number, timestamp or folder name.</p>
+      <p>Numbers follow the same name order as File Explorer (<code>file2</code> before <code>file10</code>) and go only to files checked under “Include”. When you clear a check, the remaining files are renumbered without gaps.</p>
+    </section>
+
+    <section id="replacement">
+      <h2>Replace / delete</h2>
+      <p>Use “Replace text” or “Remove matching text” to change a part of the name. For example, enter <code>draft</code> in “Find” and <code>final</code> in “Replace with” to get <code>draft_report.pdf → final_report.pdf</code>. “Remove matching text” removes the text it finds. Both operations preserve the extension.</p>
+      <h3>Choose how to search</h3>
+      <table>
+        <thead><tr><th scope="col">Search mode</th><th scope="col">How to use it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Literal</th><td>Finds the exact text you enter, including capitalization. A search for <code>draft</code> leaves <code>Draft</code> as is.</td></tr>
+          <tr><th scope="row">Wildcard</th><td>Available with “Replace text”. Matches the whole name before the extension. <code>*</code> matches zero or more characters and <code>?</code> matches one. Replacing <code>IMG_*</code> with <code>Trip_\1</code> gives <code>IMG_012.jpg → Trip_012.jpg</code>. <code>\1</code> inserts what the first <code>*</code> or <code>?</code> matched.</td></tr>
+          <tr><th scope="row">Regular expression</th><td>Finds patterns such as a run of digits. Replacing <code>^IMG_([0-9]+)$</code> with <code>Trip_\1</code> also gives <code>IMG_012.jpg → Trip_012.jpg</code>. In this example, <code>\1</code> inserts the digits matched inside the parentheses.</td></tr>
+        </tbody>
+      </table>
+      <h3>Delete by position or brackets</h3>
+      <table>
+        <thead><tr><th scope="col">Option</th><th scope="col">How to use it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Delete text by position</th><td>Start at <code>3</code> and delete <code>2</code> characters to get <code>ABCDE.txt → ABE.txt</code>.</td></tr>
+          <tr><th scope="row">Delete after position</th><td>Keep through position <code>3</code> to get <code>ABCDE.txt → ABC.txt</code>.</td></tr>
+          <tr><th scope="row">Delete before position</th><td>Keep from position <code>3</code> to get <code>ABCDE.txt → CDE.txt</code>.</td></tr>
+          <tr><th scope="row">Remove bracketed numbers</th><td>Removes parentheses or square brackets that contain only digits. <code>Report(2).pdf → Report.pdf</code>.</td></tr>
+          <tr><th scope="row">Remove brackets and contents</th><td>Removes parentheses or square brackets even when they contain text. <code>Report[old].pdf → Report.pdf</code>.</td></tr>
+        </tbody>
+      </table>
+      <p>Count from <code>1</code> at the start or <code>-1</code> at the end. “Delete after position” and “Delete before position” both keep the character at the position you enter.</p>
+      <h3>Change numbers in a name</h3>
+      <table>
+        <thead><tr><th scope="col">Option</th><th scope="col">How to use it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pad trailing number</th><td>Set “Digits” to <code>3</code> to get <code>IMG_7.jpg → IMG_007.jpg</code>.</td></tr>
+          <tr><th scope="row">Adjust trailing number</th><td>Set “Amount” to <code>1</code> to get <code>IMG_009.jpg → IMG_010.jpg</code>.</td></tr>
+          <tr><th scope="row">Pad a number by position</th><td>Set the number position to <code>1</code> and “Digits” to <code>3</code> to get <code>7_20.jpg → 007_20.jpg</code>.</td></tr>
+          <tr><th scope="row">Adjust a number by position</th><td>Set the number position to <code>1</code> and “Amount” to <code>-1</code> to get <code>7_20.jpg → 6_20.jpg</code>.</td></tr>
+        </tbody>
+      </table>
+      <p>For operations that take a number position, each run of digits counts as one number. In <code>7_20.jpg</code>, position <code>1</code> is <code>7</code> and position <code>-1</code> is <code>20</code>. Padding adds zeros on the left to reach the requested width.</p>
+    </section>
+
+    <section id="characters">
+      <h2>Case / width</h2>
+      <p>Choose a conversion under “Operation”. This tab changes the part of the name before the extension. For example, choosing “Lowercase name” gives <code>REPORT.PDF → report.PDF</code>.</p>
+      <table>
+        <thead><tr><th scope="col">Option</th><th scope="col">Before → after</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Uppercase name</th><td><code>Report.PDF → REPORT.PDF</code></td></tr>
+          <tr><th scope="row">Lowercase name</th><td><code>REPORT.PDF → report.PDF</code></td></tr>
+          <tr><th scope="row">Capitalize words</th><td><code>summer trip.txt → Summer Trip.txt</code></td></tr>
+          <tr><th scope="row">Convert name to full-width</th><td><code>ABC123.txt → ＡＢＣ１２３.txt</code></td></tr>
+          <tr><th scope="row">Convert name to half-width</th><td><code>ＡＢＣ１２３.txt → ABC123.txt</code></td></tr>
+          <tr><th scope="row">Convert hiragana to katakana</th><td><code>かな.txt → カナ.txt</code></td></tr>
+          <tr><th scope="row">Convert katakana to hiragana</th><td><code>カナ.txt → かな.txt</code></td></tr>
+          <tr><th scope="row">Convert half-width katakana</th><td><code>ｶﾅ.txt → カナ.txt</code></td></tr>
+          <tr><th scope="row">Convert full-width katakana</th><td><code>カナ.txt → ｶﾅ.txt</code></td></tr>
+          <tr><th scope="row">Toggle character width</th><td><code>AＢ.txt → ＡB.txt</code></td></tr>
+          <tr><th scope="row">Toggle hiragana and katakana</th><td><code>あカ.txt → アか.txt</code></td></tr>
+          <tr><th scope="row">Remove Latin accents</th><td><code>café.txt → cafe.txt</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="extension">
+      <h2>Extension</h2>
+      <p>An extension is the part at the end of a filename, such as <code>.jpg</code>. Choose how to change it under “Operation”. To replace or add an extension, enter it with or without the leading dot, such as <code>.jpg</code> or <code>jpg</code>.</p>
+      <table>
+        <thead><tr><th scope="col">Option</th><th scope="col">How to use it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Replace extension</th><td>Enter <code>txt</code> to get <code>memo.TXT → memo.txt</code>.</td></tr>
+          <tr><th scope="row">Add extension</th><td>Enter <code>bak</code> to get <code>memo.txt → memo.txt.bak</code>. The original extension stays in the name.</td></tr>
+          <tr><th scope="row">Remove extension</th><td><code>memo.txt → memo</code>.</td></tr>
+          <tr><th scope="row">Uppercase extension</th><td><code>img.jpg → img.JPG</code>.</td></tr>
+          <tr><th scope="row">Lowercase extension</th><td><code>IMG.JPG → IMG.jpg</code>.</td></tr>
+        </tbody>
+      </table>
+      <p class="notice">Changing <code>.jpg</code> to <code>.png</code> leaves the file contents in JPEG format. To create a PNG, convert the image in an image editor.</p>
+    </section>
+
+    <section id="formats">
+      <h2>Use file info to build names</h2>
+      <p>Build a new filename from details such as the existing filename, the file date, or the date a photo was taken. First, pick a category under “Information to use”.</p>
+      <table>
+        <thead><tr><th scope="col">Category</th><th scope="col">Information available</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Filenames and dates</th><td>Any file type. Use the current filename, modified time, parent folder name, or sequence number.</td></tr>
+          <tr><th scope="row">Photos</th><td>Examples include <code>.jpg</code>, <code>.jpeg</code> and <code>.tiff</code>. Use details saved in the photo, such as the capture time or camera model.</td></tr>
+          <tr><th scope="row">Videos</th><td><code>.mov</code> and <code>.mp4</code>. Use details saved in the video, such as the capture time or device information.</td></tr>
+          <tr><th scope="row">Music</th><td><code>.mp3</code>. Use details saved in the file, such as the title, artist or album.</td></tr>
+        </tbody>
+      </table>
+      <p>Check the “File types” field to see the current extensions. To limit photos to JPEG, for example, enter <code>.jpg; .jpeg</code>. Use “Default” to restore the extensions for the selected category. RenameCraft remembers the format and extension list separately for each category.</p>
+      <h3>Enter a name format</h3>
+      <p>“Choose example” replaces the entire “Build the name” field with the example. To insert just one piece of information, place the cursor where you want it and use “Insert information”. If you have selected text, the insertion replaces the selection.</p>
+      <table>
+        <thead><tr><th scope="col">Format to enter</th><th scope="col">Example result</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;File.Name&gt;_sorted&lt;File.Extension&gt;</code></td><td><code>report_sorted.pdf</code></td></tr>
+          <tr><td><code>&lt;File.Date:yyyyMMdd&gt;_&lt;File.Name&gt;</code></td><td><code>20261129_report.pdf</code></td></tr>
+          <tr><td><code>&lt;File.Name&gt;_{number:000}</code></td><td><code>report_001.pdf</code></td></tr>
+          <tr><td><code>{folder}_&lt;File.Name&gt;</code></td><td><code>Trip_IMG.jpg</code></td></tr>
+          <tr><td><code>&lt;EXIF.OriginalTime&gt;_&lt;File.Name&gt;</code></td><td><code>20261129143000_IMG.jpg</code></td></tr>
+          <tr><td><code>&lt;Video.OriginalTime&gt;_&lt;File.Name&gt;</code></td><td><code>20261129143000_CLIP.mov</code></td></tr>
+          <tr><td><code>&lt;ID3.Artist&gt; - &lt;ID3.Title&gt;</code></td><td><code>Aster - Morning.mp3</code></td></tr>
+        </tbody>
+      </table>
+      <p><code>&lt;File.Name&gt;</code> gives the name without the extension. <code>&lt;File.Extension&gt;</code> includes the dot. If you leave it out of the format, RenameCraft appends the original extension. <code>&lt;File.Date:…&gt;</code> gives the file’s last modified time. A format such as <code>yyyy-MM-dd_HH-mm</code> sets the order and separators. For example, 2:30 p.m. on November 29, 2026, becomes <code>2026-11-29_14-30</code>.</p>
+      <p>With “Filenames and dates”, <code>{number:000}</code> inserts a three-digit number such as <code>001</code>. Leave “Starting number” blank to start at 1.</p>
+      <p>If the format shows an error, check the information category and the punctuation in the format. When RenameCraft cannot read a value required by the format, such as a capture time or song title, the list shows “Missing info” and the app skips the file. If a photo has no capture time, you can use a format based on its modified date.</p>
+    </section>
+
+    <section id="attributes">
+      <h2>Dates / attributes</h2>
+      <p>Use this tab to change file dates or attributes, such as read-only, while keeping the filename.</p>
+      <table>
+        <thead><tr><th scope="col">Property</th><th scope="col">What you can change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Created</th><td>When the file was created. A photo’s capture date is stored separately.</td></tr>
+          <tr><th scope="row">Modified</th><td>When the file was last modified.</td></tr>
+          <tr><th scope="row">Accessed</th><td>When the file was last accessed.</td></tr>
+          <tr><th scope="row">Read-only</th><td>Choose “Set” to mark the file read-only or “Clear” to remove that setting.</td></tr>
+          <tr><th scope="row">Hidden</th><td>Choose “Set” to mark the file hidden or “Clear” to remove that setting. File Explorer’s hidden-items setting controls whether hidden files appear there.</td></tr>
+        </tbody>
+      </table>
+      <p>To change a date and time, check the item and fill in both the date and time. Enter the time using a 24-hour clock. For example, enter <code>14:30:00</code> for 2:30 p.m. Unchecked dates and attributes set to “No change” keep their existing values.</p>
+      <p>To give files the same modified time, check “Modified” and enter the date and time. Leave “Created” and “Accessed” unchecked and keep “Read-only” and “Hidden” set to “No change”. Compare “Current attributes” and “New attributes” in the list before clicking “Apply changes”.</p>
+    </section>
+
+    <section id="undo">
+      <h2>Undo and recover</h2>
+      <h3>Undo your latest change</h3>
+      <p>“Undo” reverses changes that RenameCraft made to file names, timestamps, and attributes. RenameCraft does not back up file contents.</p>
+      <p>“Undo” restores the most recent change you made since opening RenameCraft. Read the folder and file count in the confirmation. The folder being restored may differ from the one you are viewing.</p>
+      <p>If undo fails for any files, you can retry them even after reopening the app. Check the result and resolve what prevented the undo, such as another file occupying the original name. A successful new operation replaces the previous undo history.</p>
+      <h3>Recover an interrupted operation</h3>
+      <p>If an interrupted operation remains, RenameCraft shows its folder. In “Edit”, choose “Recover interrupted operation”, then review the folder and file count before continuing.</p>
+    </section>
+
+    <section id="presets">
+      <h2>Reuse settings</h2>
+      <p>Use “Save current settings” in the “Settings” menu and give the settings a name. Next time, open a folder and choose the name from “Load saved settings”. Check which files are selected after loading the settings, since the folder and individual ticks are not saved.</p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshoot</h2>
+      <h3>The files I want are missing</h3>
+      <p>Check the folder path above the list, then review the name, exclusion and file type filters. Set “View” to “All”. If you added files in another app, press <kbd>F5</kbd> to refresh the list.</p>
+      <p>Hidden files, system files such as <code>desktop.ini</code>, and the contents of hidden folders such as <code>.git</code> are not listed. Hidden files appear only on the dates and attributes tab, where you can clear the hidden attribute.</p>
+      <h3>The button to apply changes is unavailable</h3>
+      <p>Check whether the files have a tick and whether the proposed names differ from their current names. If a format or name is invalid, check the message near the input or the status in the table.</p>
+      <h3>Two files would have the same name</h3>
+      <p>Look at “New name” and adjust the inputs to avoid a duplicate. If numbered names are suitable, choose the option to add numbers for duplicate names below the list and check the result.</p>
+    </section>
+
+    <section id="shortcuts">
+      <h2>Keyboard shortcuts</h2>
+      <table aria-label="Keyboard shortcuts">
+        <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl+O</kbd></td><td>Open a folder</td></tr>
+          <tr><td><kbd>Ctrl+F</kbd></td><td>Go to the name filter</td></tr>
+          <tr><td><kbd>Ctrl+S</kbd></td><td>Save current settings</td></tr>
+          <tr><td><kbd>F5</kbd></td><td>Refresh the folder tree and list</td></tr>
+          <tr><td><kbd>F1</kbd></td><td>Open help for the current tab</td></tr>
+          <tr><td><kbd>Space</kbd></td><td>Toggle the inclusion tick for selected rows</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</body>
+</html>

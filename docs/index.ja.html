@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenameCraft の使い方</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="masthead">
+  <div>
+    <a class="brand" href="#main">RenameCraft ヘルプ</a>
+    <a class="languages" href="index.en.html" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+<div class="layout">
+  <nav class="contents" aria-label="目次">
+    <p>目次</p>
+    <ul>
+      <li><a href="#start">はじめて使う</a></li>
+      <li><a href="#scope">対象を絞る</a></li>
+      <li><a href="#operations">操作を選ぶ</a></li>
+      <li><a href="#formats">情報から名前を作る</a></li>
+      <li><a href="#undo">元に戻す・復旧する</a></li>
+      <li><a href="#presets">設定を繰り返し使う</a></li>
+      <li><a href="#troubleshooting">困ったとき</a></li>
+      <li><a href="#shortcuts">キーボード操作</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <div class="intro">
+      <h1>RenameCraft の使い方</h1>
+      <p>複数のファイルの名前をまとめて変更できます。画面右の一覧で変更前後の名前を見比べてから、対象を決めて実行できます。</p>
+    </div>
+
+    <section id="start">
+      <h2>はじめて使う</h2>
+      <p>写真の名前の先頭に「旅行_」を付ける例です。最初は、試してもよいファイルを1つ入れたフォルダで操作してください。</p>
+      <p>重要なファイルは、変更を実行する前にバックアップしてください。</p>
+      <ol>
+        <li>左のツリーでフォルダを選びます。エクスプローラーからフォルダをウィンドウにドロップしても開けます。</li>
+        <li>上の「文字の追加」タブを開きます。「追加するもの」で「文字」を選び、「追加する文字」に <code>旅行_</code> と入力します。「追加する位置」は「先頭」にします。</li>
+        <li>右の一覧で「現在の名前」と「新しい名前」を見比べ、「対象」にチェックが付いているファイルを確認します。</li>
+        <li>一覧の下の「名前を変更」を押します。確認画面でフォルダと件数を見てから実行してください。</li>
+      </ol>
+      <table aria-label="変更前後の例">
+        <thead><tr><th scope="col">現在の名前</th><th scope="col">新しい名前</th></tr></thead>
+        <tbody><tr><td><code>IMG_001.JPG</code></td><td><code>旅行_IMG_001.JPG</code></td></tr></tbody>
+      </table>
+    </section>
+
+    <section id="scope">
+      <h2>対象を絞る</h2>
+      <p>右の一覧で「対象」にチェックを付けると、そのファイルを変更の対象にできます。行をクリックして選ぶだけでは、チェックは切り替わりません。「対象」列の見出しや右クリックメニューから、表示中の行のチェックをまとめて切り替えられます。</p>
+      <table aria-label="一覧の絞り込み項目">
+        <thead><tr><th scope="col">画面の項目</th><th scope="col">使い方</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">名前で絞る</th><td><code>旅行</code> と入力すると、その文字を含む名前が候補に残ります。<code>IMG_*.jpg</code> のように <code>*</code> や <code>?</code> を使うと名前全体を照合します。</td></tr>
+          <tr><th scope="row">除外する名前</th><td>たとえば <code>下書き</code> と入力すると、その文字を含む名前を候補から外せます。</td></tr>
+          <tr><th scope="row">ファイルの種類</th><td><code>.jpg; .jpeg</code> のように入力すると、指定した拡張子に絞れます。拡張子とは、名前の末尾にある <code>.jpg</code> などの部分です。</td></tr>
+          <tr><th scope="row">サブフォルダも対象</th><td>開いているフォルダの中にあるフォルダも調べます。「階層」が空欄なら深さに制限はありません。</td></tr>
+          <tr><th scope="row">表示状態</th><td>「変更予定」「要確認」など、一覧に表示する行を切り替えます。</td></tr>
+        </tbody>
+      </table>
+      <p class="notice">「表示状態」で隠れた行も、対象のチェックが付いていれば実行対象です。表示されていない対象があるときは、実行前の確認画面に件数が出ます。</p>
+    </section>
+
+    <section id="operations">
+      <h2>操作を選ぶ</h2>
+      <p>やりたいことに合わせて、画面上部のタブを選びます。</p>
+      <ul>
+        <li><a href="#addition">文字の追加</a></li>
+        <li><a href="#replacement">文字の置換・削除</a></li>
+        <li><a href="#characters">大文字・全角など</a></li>
+        <li><a href="#extension">拡張子の変更</a></li>
+        <li><a href="#formats">情報から名前を作る</a></li>
+        <li><a href="#attributes">日時・属性</a></li>
+      </ul>
+    </section>
+
+    <section id="addition">
+      <h2>文字の追加</h2>
+      <p>拡張子の手前までが変更の対象です。「追加するもの」で内容を、「追加する位置」で「先頭」か「末尾」を選びます。</p>
+      <table>
+        <thead><tr><th scope="col">選択肢</th><th scope="col">使い方・変更例</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">文字</th><td>「追加する文字」に入力した内容を付けます。先頭に <code>旅行_</code> を付けると、<code>IMG.jpg → 旅行_IMG.jpg</code> になります。</td></tr>
+          <tr><th scope="row">連番（1、2、3…）</th><td>「開始番号」を <code>1</code>、「桁数」を <code>3</code> にして先頭に付けると、<code>IMG.jpg → 001_IMG.jpg</code> になります。次のファイルには <code>002</code> が付きます。</td></tr>
+          <tr><th scope="row">更新日時</th><td>ファイルの更新日時を <code>年月日_時分秒</code> の形で付けます。2026年11月29日 14時30分に更新した場合、先頭に付けると <code>IMG.jpg → 20261129_143000_IMG.jpg</code> になります。</td></tr>
+          <tr><th scope="row">親フォルダ名</th><td>ファイルが入っているフォルダの名前を付けます。「旅行」フォルダの写真で「先頭」を選ぶと、<code>IMG.jpg → 旅行_IMG.jpg</code> になります。</td></tr>
+        </tbody>
+      </table>
+      <p>「文字」では「位置を指定」も選べます。先頭の文字を <code>1</code>、末尾の文字を <code>-1</code> と数え、指定した文字の直前に挿入します。<code>ABCD.txt</code> に <code>_</code> を追加する場合、位置番号が <code>3</code> なら <code>AB_CD.txt</code>、<code>-1</code> なら <code>ABC_D.txt</code> になります。</p>
+      <p>「連番の間隔」を <code>2</code> にすると、開始番号が <code>1</code> の場合は <code>001</code>、<code>003</code>、<code>005</code> と進みます。「連番の振り直し」では、フォルダや更新日などのグループごとに開始番号から振り直せます。連番、更新日時、親フォルダ名と元の名前の間には <code>_</code> が入ります。</p>
+      <p>連番はエクスプローラーと同じ名前順（<code>file2</code> の次に <code>file10</code>）で、「対象」にチェックしたファイルだけに付きます。チェックを外すと、残りのファイルが欠番なしで振り直されます。</p>
+    </section>
+
+    <section id="replacement">
+      <h2>文字の置換・削除</h2>
+      <p>名前の一部を探して変えるときは、「文字列を置換」または「検索文字列を削除」を選びます。たとえば「探す文字」に <code>draft</code>、「置き換える文字」に <code>完成</code> を入力すると、<code>draft_資料.pdf → 完成_資料.pdf</code> になります。「検索文字列を削除」なら、見つかった文字だけが消えます。どちらも拡張子はそのままです。</p>
+      <h3>探し方を選ぶ</h3>
+      <table>
+        <thead><tr><th scope="col">探し方</th><th scope="col">使い方・変更例</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">入力した文字を探す</th><td>入力と同じ文字を探します。大文字と小文字を区別するので、<code>draft</code> では <code>Draft</code> は見つかりません。</td></tr>
+          <tr><th scope="row">*・? を使って探す</th><td>「文字列を置換」で使えます。拡張子を除いた名前全体を照合し、<code>*</code> は0文字以上、<code>?</code> は1文字に当てはまります。<code>IMG_*</code> を <code>Trip_\1</code> に置き換えると、<code>IMG_012.jpg → Trip_012.jpg</code> になります。<code>\1</code> には最初の <code>*</code> や <code>?</code> に当てはまった文字が入ります。</td></tr>
+          <tr><th scope="row">正規表現で探す</th><td>数字の並びなどを条件にできます。<code>^IMG_([0-9]+)$</code> を <code>Trip_\1</code> に置き換えても、<code>IMG_012.jpg → Trip_012.jpg</code> になります。この例では <code>\1</code> に括弧の中の条件に当てはまった数字が入ります。</td></tr>
+        </tbody>
+      </table>
+      <h3>位置や括弧を指定して削除する</h3>
+      <table>
+        <thead><tr><th scope="col">選択肢</th><th scope="col">使い方・変更例</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">位置を指定して削除</th><td>開始位置を <code>3</code>、削除する文字数を <code>2</code> にすると、<code>ABCDE.txt → ABE.txt</code>。</td></tr>
+          <tr><th scope="row">指定位置より後を削除</th><td>残す位置を <code>3</code> にすると、<code>ABCDE.txt → ABC.txt</code>。</td></tr>
+          <tr><th scope="row">指定位置より前を削除</th><td>残す位置を <code>3</code> にすると、<code>ABCDE.txt → CDE.txt</code>。</td></tr>
+          <tr><th scope="row">括弧付きの数字を削除</th><td>数字だけが入った丸括弧・角括弧を取り除きます。<code>Report(2).pdf → Report.pdf</code>。</td></tr>
+          <tr><th scope="row">括弧とその中身を削除</th><td>丸括弧・角括弧の中に文字があっても取り除きます。<code>Report[old].pdf → Report.pdf</code>。</td></tr>
+        </tbody>
+      </table>
+      <p>位置は先頭から数えるときは <code>1</code>、末尾から数えるときは <code>-1</code> から始めます。「指定位置より後を削除」と「指定位置より前を削除」では、指定した位置の文字は残ります。</p>
+      <h3>名前に含まれる数字を変える</h3>
+      <table>
+        <thead><tr><th scope="col">選択肢</th><th scope="col">使い方・変更例</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">末尾の数字の桁をそろえる</th><td>桁数を <code>3</code> にすると、<code>IMG_7.jpg → IMG_007.jpg</code>。</td></tr>
+          <tr><th scope="row">末尾の数字を増減</th><td>増減値を <code>1</code> にすると、<code>IMG_009.jpg → IMG_010.jpg</code>。</td></tr>
+          <tr><th scope="row">指定した数字の桁をそろえる</th><td>数字の位置を <code>1</code>、桁数を <code>3</code> にすると、<code>7_20.jpg → 007_20.jpg</code>。</td></tr>
+          <tr><th scope="row">指定した数字を増減</th><td>数字の位置を <code>1</code>、増減値を <code>-1</code> にすると、<code>7_20.jpg → 6_20.jpg</code>。</td></tr>
+        </tbody>
+      </table>
+      <p>「指定した数字」では、続けて書かれた数字を1つのまとまりとして数えます。<code>7_20.jpg</code> では位置 <code>1</code> が <code>7</code>、位置 <code>-1</code> が <code>20</code> です。桁をそろえる操作では、足りない桁を左から <code>0</code> で埋めます。</p>
+    </section>
+
+    <section id="characters">
+      <h2>大文字・全角など</h2>
+      <p>「操作」で変換方法を選びます。変わるのは拡張子を除いた名前です。たとえば <code>REPORT.PDF</code> の名前本体を小文字にすると、拡張子は大文字のまま <code>report.PDF</code> になります。</p>
+      <table>
+        <thead><tr><th scope="col">選択肢</th><th scope="col">変更前 → 変更後</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">名前本体を大文字にする</th><td><code>Report.PDF → REPORT.PDF</code></td></tr>
+          <tr><th scope="row">名前本体を小文字にする</th><td><code>REPORT.PDF → report.PDF</code></td></tr>
+          <tr><th scope="row">語頭を大文字にする</th><td><code>summer trip.txt → Summer Trip.txt</code></td></tr>
+          <tr><th scope="row">半角を全角にする</th><td><code>ABC123.txt → ＡＢＣ１２３.txt</code></td></tr>
+          <tr><th scope="row">全角を半角にする</th><td><code>ＡＢＣ１２３.txt → ABC123.txt</code></td></tr>
+          <tr><th scope="row">ひらがなをカタカナにする</th><td><code>かな.txt → カナ.txt</code></td></tr>
+          <tr><th scope="row">カタカナをひらがなにする</th><td><code>カナ.txt → かな.txt</code></td></tr>
+          <tr><th scope="row">半角カナを全角カナにする</th><td><code>ｶﾅ.txt → カナ.txt</code></td></tr>
+          <tr><th scope="row">全角カナを半角カナにする</th><td><code>カナ.txt → ｶﾅ.txt</code></td></tr>
+          <tr><th scope="row">半角・全角を入れ替える</th><td><code>AＢ.txt → ＡB.txt</code></td></tr>
+          <tr><th scope="row">ひらがな・カタカナを入れ替える</th><td><code>あカ.txt → アか.txt</code></td></tr>
+          <tr><th scope="row">ラテン文字のアクセントを除去</th><td><code>café.txt → cafe.txt</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="extension">
+      <h2>拡張子の変更</h2>
+      <p>拡張子は、ファイル名の末尾にある <code>.jpg</code> などの部分です。「操作」で変更方法を選びます。置換や追加では、「拡張子」に <code>jpg</code> または <code>.jpg</code> のように入力できます。</p>
+      <table>
+        <thead><tr><th scope="col">選択肢</th><th scope="col">使い方・変更例</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">拡張子を置換</th><td><code>txt</code> を入力すると、<code>memo.TXT → memo.txt</code>。</td></tr>
+          <tr><th scope="row">拡張子を追加</th><td><code>bak</code> を入力すると、<code>memo.txt → memo.txt.bak</code>。元の拡張子も残ります。</td></tr>
+          <tr><th scope="row">拡張子を削除</th><td><code>memo.txt → memo</code>。</td></tr>
+          <tr><th scope="row">拡張子を大文字にする</th><td><code>img.jpg → img.JPG</code>。</td></tr>
+          <tr><th scope="row">拡張子を小文字にする</th><td><code>IMG.JPG → IMG.jpg</code>。</td></tr>
+        </tbody>
+      </table>
+      <p class="notice">拡張子を <code>.jpg</code> から <code>.png</code> に変えても、画像の中身はJPEGのままです。PNG形式にしたいときは、画像編集アプリなどで変換してください。</p>
+    </section>
+
+    <section id="formats">
+      <h2>情報から名前を作る</h2>
+      <p>現在のファイル名や日付、写真の撮影日時などを組み合わせて、新しい名前を作ります。まず「使う情報」で種類を選びます。</p>
+      <table>
+        <thead><tr><th scope="col">使う情報</th><th scope="col">使える情報</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ファイル名・日付など</th><td>すべての種類のファイル。現在の名前、更新日時、親フォルダ名、連番を使えます。</td></tr>
+          <tr><th scope="row">写真</th><td><code>.jpg</code>、<code>.jpeg</code>、<code>.tiff</code> など。ファイルに記録された撮影日時やカメラの機種名などを使えます。</td></tr>
+          <tr><th scope="row">動画</th><td><code>.mov</code>、<code>.mp4</code>。ファイルに記録された撮影日時や機器の情報などを使えます。</td></tr>
+          <tr><th scope="row">音楽</th><td><code>.mp3</code>。ファイルに記録された曲名、アーティスト名、アルバム名などを使えます。</td></tr>
+        </tbody>
+      </table>
+      <p>「ファイルの種類」欄で対象の拡張子を確認できます。たとえば写真を JPEG に絞るには <code>.jpg; .jpeg</code> と入力します。「既定値」で選んでいる種類の初期値に戻せます。「名前の作り方」と拡張子の指定は、種類ごとに保存されます。</p>
+      <h3>名前の書式を入力する</h3>
+      <p>「例から選ぶ」を使うと、「名前の作り方」の入力欄全体が選んだ例に置き換わります。情報を1つずつ組み合わせたいときは、入力欄の追加したい位置にカーソルを置いて「情報を挿入」を使います。文字を選択している場合は、その部分が置き換わります。</p>
+      <table>
+        <thead><tr><th scope="col">入力する書式</th><th scope="col">できる名前の例</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;File.Name&gt;_整理&lt;File.Extension&gt;</code></td><td><code>資料_整理.pdf</code></td></tr>
+          <tr><td><code>&lt;File.Date:yyyyMMdd&gt;_&lt;File.Name&gt;</code></td><td><code>20261129_資料.pdf</code></td></tr>
+          <tr><td><code>&lt;File.Name&gt;_{number:000}</code></td><td><code>資料_001.pdf</code></td></tr>
+          <tr><td><code>{folder}_&lt;File.Name&gt;</code></td><td><code>旅行_IMG.jpg</code></td></tr>
+          <tr><td><code>&lt;EXIF.OriginalTime&gt;_&lt;File.Name&gt;</code></td><td><code>20261129143000_IMG.jpg</code></td></tr>
+          <tr><td><code>&lt;Video.OriginalTime&gt;_&lt;File.Name&gt;</code></td><td><code>20261129143000_CLIP.mov</code></td></tr>
+          <tr><td><code>&lt;ID3.Artist&gt; - &lt;ID3.Title&gt;</code></td><td><code>Aster - Morning.mp3</code></td></tr>
+        </tbody>
+      </table>
+      <p><code>&lt;File.Name&gt;</code> は拡張子を除いた名前です。<code>&lt;File.Extension&gt;</code> はピリオドを含む拡張子で、書式に入れない場合は元の拡張子が末尾に付きます。<code>&lt;File.Date:…&gt;</code> はファイルの更新日時です。<code>yyyy-MM-dd_HH-mm</code> のように、年・月・日や時刻の並びと区切りを指定できます。この例では2026年11月29日14時30分が <code>2026-11-29_14-30</code> になります。</p>
+      <p>「ファイル名・日付など」で <code>{number:000}</code> を使うと、<code>001</code> のように3桁で番号が入ります。「連番の開始番号」が空欄なら1から始まります。</p>
+      <p>書式にエラーが出たら、「使う情報」の種類と、入力した記号を確認してください。一覧に「情報が不足」と出るファイルは、書式に必要な情報を読み取れなかったファイルです。変更は行われません。たとえば撮影日時が記録されていない写真では、更新日を使う書式に切り替えられます。</p>
+    </section>
+
+    <section id="attributes">
+      <h2>日時・属性</h2>
+      <p>ファイル名を保ったまま、ファイルの日時や読み取り専用の設定などを変更します。</p>
+      <table>
+        <thead><tr><th scope="col">項目</th><th scope="col">変更できること</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">作成日時</th><td>ファイルが作成された日時です。写真の撮影日時とは別の情報です。</td></tr>
+          <tr><th scope="row">更新日時</th><td>ファイルが最後に更新された日時です。</td></tr>
+          <tr><th scope="row">アクセス日時</th><td>ファイルに最後にアクセスした日時です。</td></tr>
+          <tr><th scope="row">読み取り専用</th><td>「付ける」で読み取り専用にし、「外す」で解除します。</td></tr>
+          <tr><th scope="row">隠しファイル</th><td>「付ける」で隠しファイルにし、「外す」で通常の表示に戻します。エクスプローラーで表示されるかは、隠しファイルの表示設定によります。</td></tr>
+        </tbody>
+      </table>
+      <p>日時を変えるには、その項目にチェックを付けて日付と時刻を入力します。時刻は24時間表記で、たとえば午後2時30分なら <code>14:30:00</code> と入力します。チェックを外した日時と「変更なし」にした属性はそのままです。</p>
+      <p>更新日時だけをそろえるには、「更新日時」にチェックを付け、日付と時刻を入力します。「作成日時」と「アクセス日時」はチェックを外し、「読み取り専用」と「隠しファイル」は「変更なし」にします。右の一覧で「現在の属性」と「変更後の属性」を見比べてから、「変更する」を押します。</p>
+    </section>
+
+    <section id="undo">
+      <h2>元に戻す・復旧する</h2>
+      <h3>直前の変更を元に戻す</h3>
+      <p>「元に戻す」は、RenameCraft が行ったファイル名・日時・属性の変更を取り消す機能です。ファイルの内容はバックアップされません。</p>
+      <p>「元に戻す」で戻せるのは、今回RenameCraftを開いてから実行した最後の変更です。現在開いているフォルダと、復元するファイルのフォルダが違うこともあります。確認画面でフォルダと件数を確認してください。</p>
+      <p>復元に失敗した項目は、新しい変更が成功するまで履歴に残ります。元の場所に別のファイルがある場合などは、原因を解消して「元に戻す」を再試行できます。アプリを開き直した場合も、失敗した項目は再試行できます。</p>
+      <h3>途中で止まった操作を復旧する</h3>
+      <p>中断した操作が残っていると、対象フォルダが表示されます。「編集」メニューの「中断した操作を復旧」を開き、フォルダと件数を確認してから復旧してください。</p>
+    </section>
+
+    <section id="presets">
+      <h2>設定を繰り返し使う</h2>
+      <p>同じ操作を繰り返すときは、「設定」メニューの「現在の設定を保存」で名前を付けます。次に使うときはフォルダを開き、「保存した設定を使う」から選びます。フォルダとファイルごとのチェックは保存されないので、呼び出した後に対象を確かめてください。</p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>困ったとき</h2>
+      <h3>対象ファイルが出ない</h3>
+      <p>画面上部のフォルダパスを確認します。次に、名前・除外する名前・ファイルの種類の条件を見直し、「表示状態」を「すべて」に戻してください。別のアプリでファイルを追加したときは <kbd>F5</kbd> で一覧を更新します。</p>
+      <p>隠しファイル、<code>desktop.ini</code> などのシステムファイル、<code>.git</code> などの隠しフォルダの中身は表示しません。隠しファイルは「日時・属性」でだけ表示し、隠し属性を外せます。</p>
+      <h3>変更ボタンが押せない</h3>
+      <p>対象にチェックが付いているか、新しい名前が現在の名前と違うかを確かめます。書式や名前に問題があるときは、入力欄の警告や一覧の「状態」を確認してください。</p>
+      <h3>同じ名前がある</h3>
+      <p>「新しい名前」を見て、重ならないように入力を調整してください。番号を付けてもよい場合は、一覧の下の「同じ名前があるときは番号を付ける」を選び、変更後の名前を確かめます。</p>
+    </section>
+
+    <section id="shortcuts">
+      <h2>キーボード操作</h2>
+      <table aria-label="ショートカットキー">
+        <thead><tr><th scope="col">キー</th><th scope="col">操作</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl+O</kbd></td><td>フォルダを開く</td></tr>
+          <tr><td><kbd>Ctrl+F</kbd></td><td>「名前で絞る」欄へ移動する</td></tr>
+          <tr><td><kbd>Ctrl+S</kbd></td><td>現在の設定を保存する</td></tr>
+          <tr><td><kbd>F5</kbd></td><td>フォルダツリーと一覧を更新する</td></tr>
+          <tr><td><kbd>F1</kbd></td><td>現在のタブの使い方を開く</td></tr>
+          <tr><td><kbd>Space</kbd></td><td>一覧で選んだ行の対象チェックを切り替える</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</body>
+</html>

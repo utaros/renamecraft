@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light dark;
+  --background: #f6f5fa;
+  --paper: #fff;
+  --text: #242032;
+  --muted: #585366;
+  --line: #ded9e9;
+  --accent: #57319b;
+  --tint: #f1eafa;
+  --notice: #fff4dc;
+  --notice-line: #b37411;
+  font-family: "Segoe UI", "Yu Gothic UI", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #18161f;
+    --paper: #211e2a;
+    --text: #f3effa;
+    --muted: #c9c2d6;
+    --line: #443d52;
+    --accent: #d8bdff;
+    --tint: #302442;
+    --notice: #342817;
+    --notice-line: #f5be67;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--background); line-height: 1.7; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); padding: .45rem .8rem; background: var(--paper); z-index: 2; }
+.skip:focus { transform: none; }
+.masthead { border-bottom: 1px solid var(--line); background: var(--paper); }
+.masthead > div, .layout { width: min(100% - 2rem, 72rem); margin: auto; }
+.masthead > div { min-height: 3.75rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: .5rem; }
+.brand { font-weight: 700; color: var(--text); text-decoration: none; }
+.languages { font-size: .94rem; }
+.layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: start; gap: 1.5rem; padding-block: 1.5rem 3rem; }
+.contents { position: sticky; top: 1rem; border: 1px solid var(--line); border-radius: .75rem; padding: .85rem; background: var(--paper); }
+.contents p { margin: 0 0 .4rem; padding-inline: .5rem; color: var(--muted); font-weight: 600; }
+.contents ul { list-style: none; margin: 0; padding: 0; }
+.contents a { display: block; padding: .25rem .5rem; border-radius: .35rem; text-decoration: none; }
+.contents a:hover { background: var(--tint); text-decoration: underline; }
+main { background: var(--paper); border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2.75rem); }
+.intro { padding-bottom: 1.5rem; }
+.intro p { max-width: 42rem; color: var(--muted); }
+h1, h2, h3 { line-height: 1.35; }
+h1 { font-size: clamp(1.85rem, 4vw, 2.65rem); margin: 0 0 .65rem; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.65rem); margin: 0 0 .7rem; }
+h3 { font-size: 1.08rem; margin: 1.25rem 0 .3rem; }
+section { border-top: 1px solid var(--line); padding-block: 1.55rem; scroll-margin-top: 1rem; }
+section:last-child { padding-bottom: 0; }
+h3[id] { scroll-margin-top: 1rem; }
+p { margin: .45rem 0 .95rem; }
+ol, ul { padding-inline-start: 1.65rem; }
+li + li { margin-top: .35rem; }
+.contents li + li { margin-top: .05rem; }
+.example, .notice { margin-block: .9rem; padding: .7rem .9rem; border-radius: .3rem; }
+.example { background: var(--tint); }
+.notice { background: var(--notice); border-inline-start: .23rem solid var(--notice-line); }
+code, kbd { font-family: Consolas, monospace; padding: .08em .28em; border-radius: .23rem; background: var(--tint); overflow-wrap: anywhere; }
+.example code { padding-inline: 0; }
+table { border-collapse: collapse; width: 100%; margin-block: .75rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .48rem .65rem; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--tint); }
+tbody th, td { overflow-wrap: anywhere; }
+tbody th { width: 27%; }
+
+@media (max-width: 48rem) {
+  .layout { display: block; padding-block: .85rem; }
+  .contents { position: static; margin-bottom: .85rem; }
+  .contents ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+  th, td { padding-inline: .35rem; }
+}
+
+@media print {
+  :root { color-scheme: light; --background: #fff; --paper: #fff; --text: #111; --muted: #333; --line: #bbb; --tint: #eee; --notice: #eee; --notice-line: #555; --accent: #222; }
+  .layout { display: block; width: auto; padding: 0; }
+  .masthead, .contents, .skip { display: none; }
+  main { border: none; padding: 0; }
+  h2, h3 { break-after: avoid; }
+}
