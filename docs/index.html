@@ -3,22 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RenameCraft</title>
-<link rel="stylesheet" href="help.css">
+<title>RenameCraft - ファイルの名前をまとめて変える Windows アプリ</title>
+<meta name="description" content="たくさんのファイルの名前を、変更前と変更後を見比べながらまとめて変えられる無料の Windows アプリです。広告はなく、インターネットにもつながりません。">
+<link rel="canonical" href="https://utaros.github.io/renamecraft/">
+<link rel="alternate" hreflang="ja" href="https://utaros.github.io/renamecraft/">
+<link rel="alternate" hreflang="en" href="https://utaros.github.io/renamecraft/english.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RenameCraft - ファイルの名前をまとめて変える Windows アプリ">
+<meta property="og:description" content="たくさんのファイルの名前を、変更前と変更後を見比べながらまとめて変えられる無料の Windows アプリです。広告はなく、インターネットにもつながりません。">
+<meta property="og:url" content="https://utaros.github.io/renamecraft/">
+<meta property="og:image" content="https://utaros.github.io/renamecraft/img/share-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/renamecraft.png">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="layout" style="display:block; max-width: 40rem;">
-  <main id="main">
-    <h1>RenameCraft</h1>
-    <p>ファイルの名前や日時、属性をまとめて変更できる Windows アプリです。</p>
-    <p lang="en">A Windows app for renaming files and updating their dates and attributes in batches.</p>
-    <ul>
-      <li><a href="index.ja.html">使い方（日本語）</a></li>
-      <li><a href="index.en.html" hreflang="en" lang="en">Help (English)</a></li>
-      <li><a href="privacy.html">プライバシーポリシー</a> / <a href="privacy.html#en" lang="en">Privacy Policy</a></li>
-      <li>お問い合わせ / Contact：<a href="mailto:support@utaros.com">support@utaros.com</a></li>
-    </ul>
-  </main>
+<a class="skip" href="#main">本文へ</a>
+<div class="cover">
+  <header class="wrap top">
+    <span class="name"><img src="img/renamecraft.png" width="36" height="36" alt="">RenameCraft</span>
+    <nav>
+      <a href="index.ja.html">使い方</a>
+      <a href="english.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+  <div class="wrap hero">
+    <h1>新しい名前を、<br>変える前に見る。</h1>
+    <div>
+      <p>RenameCraft は、たくさんのファイルの名前をまとめて変えるアプリです。変更前と変更後の名前が一覧に並ぶので、見比べてから実行できます。</p>
+      <a class="get" href="https://apps.microsoft.com/detail/9P7S812XG8RP?hl=ja-JP&amp;gl=JP">Microsoft Store で無料で入手</a>
+      <p class="terms">Windows 10・11 用。広告はありません。</p>
+    </div>
+  </div>
 </div>
+<main id="main">
+  <div class="wrap">
+    <form class="demo" aria-label="名前の変更の見本">
+      <fieldset class="tabs">
+        <legend>操作を選ぶ</legend>
+        <label><input type="radio" name="mode" value="add" checked><span>文字の追加</span></label>
+        <label><input type="radio" name="mode" value="replace"><span>文字の置換・削除</span></label>
+        <label><input type="radio" name="mode" value="info"><span>情報から名前を作る</span></label>
+      </fieldset>
+      <div class="fields" data-mode="add">
+        <label>追加するもの<select name="what"><option value="text">文字</option><option value="number">連番（1、2、3…）</option></select></label>
+        <label data-what="text">追加する文字<input name="text" value="京都旅行_" maxlength="30" autocomplete="off" spellcheck="false"></label>
+        <label>追加する位置<select name="position"><option value="start">先頭</option><option value="end">末尾</option></select></label>
+      </div>
+      <div class="fields" data-mode="replace" hidden>
+        <label>探す文字<input name="find" value="IMG" maxlength="30" autocomplete="off" spellcheck="false"></label>
+        <label>置き換える文字<input name="with" value="京都" maxlength="30" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="fields" data-mode="info" hidden>
+        <label>名前の作り方<select name="format"><option value="name">撮影日時＋元の名前</option><option value="model">撮影日時＋機種名</option></select></label>
+      </div>
+      <table>
+        <thead><tr><th scope="col">対象</th><th scope="col">現在の名前</th><th scope="col">新しい名前</th><th scope="col">状態</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="actions">
+        <button type="button" class="undo" disabled>元に戻す</button>
+        <button type="submit" class="run">名前を変更（6 件）</button>
+      </div>
+      <p class="said" role="status"></p>
+    </form>
+    <p class="under">アプリの動きをこのページで再現した見本です。文字を打ち替えたり、チェックを外したりしてみてください。お使いのパソコンのファイルには触れません。</p>
+  </div>
+
+  <section class="wrap view">
+    <div class="text"><h2>写真に、撮った日時の名前を付ける</h2><p>写真や動画に記録された撮影日時や機種名を読み取って、名前に使えます。用意された例から選ぶだけでも、情報を自由に組み合わせても作れます。</p></div>
+    <img class="shot" src="img/photo-info-ja.webp" width="1600" height="900" loading="lazy" alt="「情報から名前を作る」の画面。12枚の写真の新しい名前の先頭に、撮影日時が付いている">
+  </section>
+  <div class="wrap view pair">
+    <section>
+      <div class="text"><h2>track01 を、曲名に</h2><p>MP3 に記録されたアーティスト名や曲名、アルバム名から名前を作れます。</p></div>
+      <img class="shot" src="img/music-info-ja.webp" width="1190" height="620" loading="lazy" alt="「情報から名前を作る」の一覧。track01 から始まる9曲の新しい名前が、アーティスト名と曲名になっている">
+    </section>
+    <section>
+      <div class="text"><h2>更新日時も、まとめてそろえる</h2><p>作成日時、更新日時、アクセス日時と、読み取り専用、隠しファイルの設定を変えられます。</p></div>
+      <img class="shot" src="img/dates-ja.webp" width="1190" height="620" loading="lazy" alt="「日時・属性」の一覧。12個のファイルの更新日時を、同じ日時に変える予定が並んでいる">
+    </section>
+  </div>
+
+  <section class="wrap examples">
+    <h2>こんな直し方もできます</h2>
+    <table>
+      <thead><tr><th scope="col">したいこと</th><th scope="col">変更前</th><th scope="col">変更後</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">数字の桁をそろえる</th><td>IMG_7.jpg</td><td>IMG_<b>007</b>.jpg</td></tr>
+        <tr><th scope="row">全角を半角にする</th><td>ＡＢＣ１２３.txt</td><td><b>ABC123</b>.txt</td></tr>
+        <tr><th scope="row">括弧付きの数字を削除する</th><td>Report(2).pdf</td><td>Report.pdf</td></tr>
+        <tr><th scope="row">拡張子を小文字にする</th><td>IMG.JPG</td><td>IMG.<b>jpg</b></td></tr>
+        <tr><th scope="row">半角カナを全角カナにする</th><td>ｶﾅ.txt</td><td><b>カナ</b>.txt</td></tr>
+        <tr><th scope="row">アクセント記号を外す</th><td>café.txt</td><td>caf<b>e</b>.txt</td></tr>
+      </tbody>
+    </table>
+    <p>ほかの操作と例は、<a href="index.ja.html#operations">使い方のページ</a>にまとめています。</p>
+  </section>
+
+  <section class="promise">
+    <div class="wrap">
+      <h2>ファイルと情報の扱い</h2>
+      <dl>
+        <dt>直前の変更は元に戻せます</dt><dd>戻せるのは、アプリを開いてから最後に行った変更です。処理が途中で止まったときは、次に開いたときに復旧できます。</dd>
+        <dt>同じ名前は、実行する前に分かります</dt><dd>名前が重なるファイルは一覧に「名前が重複」と出て、変更されません。番号を付けて区別することもできます。</dd>
+        <dt>インターネットにつながりません</dt><dd>ファイルや利用状況を送信しません。更新は Microsoft Store が行います。</dd>
+        <dt>ファイルの中身のバックアップは作りません</dt><dd>大切なファイルは、変更の前に控えを取ってください。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap needs">
+    <h2>動作環境と、情報を読み取れるファイル</h2>
+    <table>
+      <tr><th scope="row">Windows</th><td>Windows 10 バージョン 22H2 以降、または Windows 11（64ビット、x64）</td></tr>
+      <tr><th scope="row">写真</th><td>JPEG、PNG、TIFF、HEIC・HEIF（HEIC・HEIF には、Windows の HEIF 画像拡張機能が必要です）</td></tr>
+      <tr><th scope="row">動画</th><td>MOV、MP4</td></tr>
+      <tr><th scope="row">音楽</th><td>MP3</td></tr>
+    </table>
+    <p>文字の追加や置換、日時の変更は、ファイルの種類を問わず使えます。画面の画像に写っているファイルは、見本として作ったものです。</p>
+    <a class="get" href="https://apps.microsoft.com/detail/9P7S812XG8RP?hl=ja-JP&amp;gl=JP">Microsoft Store で無料で入手</a>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="index.ja.html">使い方</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <span>お問い合わせ：<a href="mailto:support@utaros.com">support@utaros.com</a></span>
+    <span>© 2026 Utaros</span>
+  </div>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>

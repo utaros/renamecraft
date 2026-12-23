@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenameCraft - Rename many files at once on Windows</title>
+<meta name="description" content="A free Windows app that renames many files at once and shows the current and new names side by side first. No ads and no internet connection.">
+<link rel="canonical" href="https://utaros.github.io/renamecraft/english.html">
+<link rel="alternate" hreflang="ja" href="https://utaros.github.io/renamecraft/">
+<link rel="alternate" hreflang="en" href="https://utaros.github.io/renamecraft/english.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RenameCraft - Rename many files at once on Windows">
+<meta property="og:description" content="A free Windows app that renames many files at once and shows the current and new names side by side first. No ads and no internet connection.">
+<meta property="og:url" content="https://utaros.github.io/renamecraft/english.html">
+<meta property="og:image" content="https://utaros.github.io/renamecraft/img/share-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/renamecraft.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="cover">
+  <header class="wrap top">
+    <span class="name"><img src="img/renamecraft.png" width="36" height="36" alt="">RenameCraft</span>
+    <nav>
+      <a href="index.en.html">Help</a>
+      <a href="./" hreflang="ja" lang="ja">日本語</a>
+    </nav>
+  </header>
+  <div class="wrap hero">
+    <h1>See every new name before you rename.</h1>
+    <div>
+      <p>RenameCraft renames many files at once. It lists the current and new names side by side, so you can check them all before you apply anything.</p>
+      <a class="get" href="https://apps.microsoft.com/detail/9P7S812XG8RP?hl=en-US&amp;gl=US">Get it free from Microsoft Store</a>
+      <p class="terms">For Windows 10 and 11. No ads.</p>
+    </div>
+  </div>
+</div>
+<main id="main">
+  <div class="wrap">
+    <form class="demo" aria-label="Renaming demo">
+      <fieldset class="tabs">
+        <legend>Choose an operation</legend>
+        <label><input type="radio" name="mode" value="add" checked><span>Add text</span></label>
+        <label><input type="radio" name="mode" value="replace"><span>Replace / delete</span></label>
+        <label><input type="radio" name="mode" value="info"><span>Use file info</span></label>
+      </fieldset>
+      <div class="fields" data-mode="add">
+        <label>What to add<select name="what"><option value="text">Text</option><option value="number">Sequence number</option></select></label>
+        <label data-what="text">Text to add<input name="text" value="Kyoto_" maxlength="30" autocomplete="off" spellcheck="false"></label>
+        <label>Position<select name="position"><option value="start">Start</option><option value="end">End</option></select></label>
+      </div>
+      <div class="fields" data-mode="replace" hidden>
+        <label>Find<input name="find" value="IMG" maxlength="30" autocomplete="off" spellcheck="false"></label>
+        <label>Replace with<input name="with" value="Kyoto" maxlength="30" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="fields" data-mode="info" hidden>
+        <label>Build the name<select name="format"><option value="name">Capture time + current name</option><option value="model">Capture time + camera model</option></select></label>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Include</th><th scope="col">Current name</th><th scope="col">New name</th><th scope="col">Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="actions">
+        <button type="button" class="undo" disabled>Undo</button>
+        <button type="submit" class="run">Change names (6)</button>
+      </div>
+      <p class="said" role="status"></p>
+    </form>
+    <p class="under">This demo recreates how the app behaves. Type something else, or clear a checkbox. It doesn't touch any files on your PC.</p>
+  </div>
+
+  <section class="wrap view">
+    <div class="text"><h2>Name photos by when you took them</h2><p>RenameCraft reads the capture time and camera model saved in photos and videos, and you can use them in names. Start from an example, or combine the information your own way.</p></div>
+    <img class="shot" src="img/photo-info-en.webp" width="1600" height="900" loading="lazy" alt="The Use file info screen. The new names of 12 photos start with the capture time">
+  </section>
+  <div class="wrap view pair">
+    <section>
+      <div class="text"><h2>Turn track01 into a song title</h2><p>Build names from the artist, title and album saved in MP3 files.</p></div>
+      <img class="shot" src="img/music-info-en.webp" width="1190" height="620" loading="lazy" alt="The list on the Use file info tab. Nine songs, starting with track01, get new names made of the artist and title">
+    </section>
+    <section>
+      <div class="text"><h2>Give files the same date</h2><p>Change the created, modified and accessed dates, and the read-only and hidden attributes.</p></div>
+      <img class="shot" src="img/dates-en.webp" width="1190" height="620" loading="lazy" alt="The list on the Dates / attributes tab. Twelve files are set to get the same modified date">
+    </section>
+  </div>
+
+  <section class="wrap examples">
+    <h2>More ways to fix names</h2>
+    <table>
+      <thead><tr><th scope="col">Task</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Pad a number</th><td>IMG_7.jpg</td><td>IMG_<b>007</b>.jpg</td></tr>
+        <tr><th scope="row">Capitalize words</th><td>summer trip.txt</td><td><b>S</b>ummer <b>T</b>rip.txt</td></tr>
+        <tr><th scope="row">Remove a number in brackets</th><td>Report(2).pdf</td><td>Report.pdf</td></tr>
+        <tr><th scope="row">Lowercase the extension</th><td>IMG.JPG</td><td>IMG.<b>jpg</b></td></tr>
+        <tr><th scope="row">Remove accents</th><td>café.txt</td><td>caf<b>e</b>.txt</td></tr>
+        <tr><th scope="row">Convert full-width to half-width</th><td>ＡＢＣ１２３.txt</td><td><b>ABC123</b>.txt</td></tr>
+      </tbody>
+    </table>
+    <p>The <a href="index.en.html#operations">help page</a> covers the other operations, with examples.</p>
+  </section>
+
+  <section class="promise">
+    <div class="wrap">
+      <h2>Your files and your data</h2>
+      <dl>
+        <dt>You can undo your latest change</dt><dd>Undo covers the last change you made since opening the app. If an operation is interrupted, you can recover it the next time you open RenameCraft.</dd>
+        <dt>You see name conflicts before you apply</dt><dd>Files whose new names clash are marked “Name in use” and left alone. You can also number the duplicates.</dd>
+        <dt>It never connects to the internet</dt><dd>RenameCraft doesn't send your files or usage data. Microsoft Store handles updates.</dd>
+        <dt>It doesn't back up file contents</dt><dd>Back up important files before you change them.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap needs">
+    <h2>Requirements and readable file types</h2>
+    <table>
+      <tr><th scope="row">Windows</th><td>Windows 10 version 22H2 or later, or Windows 11 (64-bit, x64)</td></tr>
+      <tr><th scope="row">Photos</th><td>JPEG, PNG, TIFF, HEIC and HEIF (HEIC and HEIF need the HEIF Image Extensions for Windows)</td></tr>
+      <tr><th scope="row">Videos</th><td>MOV and MP4</td></tr>
+      <tr><th scope="row">Music</th><td>MP3</td></tr>
+    </table>
+    <p>Adding or replacing text and changing dates work with any type of file. The files in the screenshots are samples made for this page.</p>
+    <a class="get" href="https://apps.microsoft.com/detail/9P7S812XG8RP?hl=en-US&amp;gl=US">Get it free from Microsoft Store</a>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="index.en.html">Help</a>
+    <a href="privacy.html#en">Privacy policy</a>
+    <span>Contact: <a href="mailto:support@utaros.com">support@utaros.com</a></span>
+    <span>© 2026 Utaros</span>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
